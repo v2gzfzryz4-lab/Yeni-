@@ -163,5 +163,6 @@ const L=[...S.courses,{id:'all',e:'',n:'Tüm süre'}].map(c=>({c,v:sum(P,day(6),
 $('wkg').innerHTML=L.length?`<div class="row"><b>Toplam</b><b>${dur(L.reduce((a,x)=>a+x.v,0))}</b></div>`+L.map(x=>`<div class="nb"><div class="row"><span>${x.c.e} ${esc(x.c.n)}</span><span>${dur(x.v)}</span></div><div class="bar"><i style="width:${x.v/mx*100}%"></i></div></div>`).join(''):'<p class="mut">Bu hafta henüz çalışma yok.</p>'}
 setInterval(()=>{if(!$('wk').hidden&&!document.hidden)weekly()},30000);
 addEventListener('hashchange',page);
+try{history.replaceState(null,'','#calisma')}catch(e){location.hash='calisma'}
 $('nd').value=new Date().toLocaleDateString('sv-SE');inputs();subjects();page();
 </script></body></html>
